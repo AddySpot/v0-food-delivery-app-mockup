@@ -12,10 +12,18 @@ export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [phone, setPhone] = useState<string | null>(null)
 
-  useEffect(() => setPhone(localStorage.getItem("courierPhone")), [])
+  useEffect(() => {
+    try {
+      setPhone(localStorage.getItem("courierPhone"))
+    } catch {}
+  }, [])
 
   const login = (value: string) => {
-    localStorage.setItem("courierPhone", value)
+    try {
+      localStorage.setItem("courierPhone", value)
+    } catch {
+      // Storage blocked: keep the session in memory only.
+    }
     setPhone(value)
   }
 

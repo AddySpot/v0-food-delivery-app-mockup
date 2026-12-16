@@ -9,7 +9,8 @@ interface PhoneLoginProps {
 
 export default function PhoneLogin({ onLogin }: PhoneLoginProps) {
   const [phone, setPhone] = useState("")
-  const valid = /^\+?[0-9 ]{8,16}$/.test(phone.trim())
+  const cleaned = phone.replace(/\s/g, "")
+  const valid = /^\+?[0-9]{8,15}$/.test(cleaned)
 
   return (
     <div className="h-screen bg-[#121212] text-white flex flex-col justify-center px-6 gap-6">
@@ -34,7 +35,7 @@ export default function PhoneLogin({ onLogin }: PhoneLoginProps) {
 
       <button
         disabled={!valid}
-        onClick={() => onLogin(phone.trim())}
+        onClick={() => onLogin(cleaned)}
         className="bg-[#6729AB] text-[#D6FC48] py-4 rounded-xl font-bold text-lg disabled:opacity-40"
       >
         Continue
