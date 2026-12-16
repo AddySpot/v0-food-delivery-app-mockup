@@ -1,14 +1,33 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import DemandMap from "@/components/demand-map"
 import EarningsLytics from "@/components/earnings-dashboard"
 import WorkPlanner from "@/components/work-planner"
 import SidebarMenu from "@/components/sidebar-menu"
+import PhoneLogin from "@/components/phone-login"
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<"map" | "earnings" | "planner">("map")
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [phone, setPhone] = useState<string | null>(null)
+
+  useEffect(() => {
+    try {
+      setPhone(localStorage.getItem("courierPhone"))
+    } catch {}
+  }, [])
+
+  const login = (value: string) => {
+    try {
+      localStorage.setItem("courierPhone", value)
+    } catch {
+      // Storage blocked: keep the session in memory only.
+    }
+    setPhone(value)
+  }
+
+  if (!phone) return <PhoneLogin onLogin={login} />
 
   return (
     <div className="h-screen bg-[#121212] flex flex-col overflow-hidden">
