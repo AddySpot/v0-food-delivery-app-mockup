@@ -1,9 +1,9 @@
 "use client"
-import { Menu, X, MapPin, BarChart3, Calendar } from "lucide-react"
+import { Menu, X, MapPin, BarChart3, Calendar, Wallet } from "lucide-react"
 
 interface SidebarMenuProps {
-  activeTab: "map" | "earnings" | "planner"
-  setActiveTab: (tab: "map" | "earnings" | "planner") => void
+  activeTab: "map" | "earnings" | "planner" | "payouts"
+  setActiveTab: (tab: "map" | "earnings" | "planner" | "payouts") => void
   sidebarOpen: boolean
   setSidebarOpen: (open: boolean) => void
 }
@@ -13,9 +13,10 @@ export default function SidebarMenu({ activeTab, setActiveTab, sidebarOpen, setS
     { id: "map", icon: MapPin, label: "Map" },
     { id: "earnings", icon: BarChart3, label: "Earnings" },
     { id: "planner", icon: Calendar, label: "Planner" },
+    { id: "payouts", icon: Wallet, label: "Payouts" },
   ] as const
 
-  const handleMenuClick = (tab: "map" | "earnings" | "planner") => {
+  const handleMenuClick = (tab: "map" | "earnings" | "planner" | "payouts") => {
     setActiveTab(tab)
     setSidebarOpen(false)
   }

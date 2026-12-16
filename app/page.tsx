@@ -5,9 +5,10 @@ import DemandMap from "@/components/demand-map"
 import EarningsLytics from "@/components/earnings-dashboard"
 import WorkPlanner from "@/components/work-planner"
 import SidebarMenu from "@/components/sidebar-menu"
+import Payouts from "@/components/payouts"
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<"map" | "earnings" | "planner">("map")
+  const [activeTab, setActiveTab] = useState<"map" | "earnings" | "planner" | "payouts">("map")
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
@@ -42,6 +43,13 @@ export default function Home() {
           }`}
         >
           <WorkPlanner />
+        </div>
+        <div
+          className={`h-full transition-opacity duration-300 ease-in-out absolute inset-0 pt-16 ${
+            activeTab === "payouts" ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <Payouts />
         </div>
       </div>
     </div>
