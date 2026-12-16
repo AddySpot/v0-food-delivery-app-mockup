@@ -5,9 +5,10 @@ import { Phone } from "lucide-react"
 
 interface PhoneLoginProps {
   onLogin: (phone: string) => void
+  onSkip: () => void
 }
 
-export default function PhoneLogin({ onLogin }: PhoneLoginProps) {
+export default function PhoneLogin({ onLogin, onSkip }: PhoneLoginProps) {
   const [phone, setPhone] = useState("")
   const cleaned = phone.replace(/\s/g, "")
   const valid = /^\+?[0-9]{8,15}$/.test(cleaned)
@@ -39,6 +40,10 @@ export default function PhoneLogin({ onLogin }: PhoneLoginProps) {
         className="bg-[#6729AB] text-[#D6FC48] py-4 rounded-xl font-bold text-lg disabled:opacity-40"
       >
         Continue
+      </button>
+
+      <button onClick={onSkip} className="text-[#8B8B8B] text-sm underline underline-offset-4">
+        Skip for now
       </button>
     </div>
   )

@@ -27,7 +27,7 @@ export default function Home() {
     setPhone(value)
   }
 
-  if (!phone) return <PhoneLogin onLogin={login} />
+  if (!phone) return <PhoneLogin onLogin={login} onSkip={() => login("guest")} />
 
   return (
     <div className="h-screen bg-[#121212] flex flex-col overflow-hidden">
